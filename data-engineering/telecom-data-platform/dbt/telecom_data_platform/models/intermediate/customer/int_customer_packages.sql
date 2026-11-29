@@ -30,4 +30,7 @@ FROM
     {{ ref('stg_customer') }}
 WHERE
     event_type IN ('package_upgrade', 'package_downgrade')
-    {% if is_incremental() %} AND {{ incremental_date_filter('event_date') }} {% endif %}
+
+    {% if is_incremental() %} 
+        AND {{ incremental_date_filter('event_date') }} 
+    {% endif %}
