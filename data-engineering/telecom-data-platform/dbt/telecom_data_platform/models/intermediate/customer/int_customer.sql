@@ -2,6 +2,8 @@
     config(
         materialized='incremental',
         schema='intermediate',
+        incremental_strategy='delete+insert',
+        unique_key='customer_event_id',
         tags=['silver', 'intermediate', 'customer']
     )
 }}
@@ -17,6 +19,12 @@ WITH customers AS (
 )
 
 SELECT
+    CONCAT(
+        CAST(customers.customer_id AS VARCHAR),
+        '_',
+        CAST(customers.event_date AS VARCHAR)
+    ) AS customer_event_id,
+
     customers.customer_id,
     customers.event_date,
 

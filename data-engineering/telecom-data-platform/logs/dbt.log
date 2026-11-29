@@ -54,3 +54,35 @@ Runtime Error
 [0m08:29:23.626150 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x756f22766660>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x756f2279d8b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x756f233e9400>]}
 [0m08:29:23.626449 [debug] [MainThread]: Flushing usage events
 [0m08:29:24.452332 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m18:40:43.124469 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c9bcd86dcd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c9bcf1d2780>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c9bce650d70>]}
+
+
+============================== 18:40:43.126595 | 5dc2c0ea-5e9c-464b-8ef3-cc0588abefda ==============================
+[0m18:40:43.126595 [info ] [MainThread]: Running with dbt=1.12.7
+[0m18:40:43.127020 [debug] [MainThread]: running dbt with arguments {'profiles_dir': '/home/waseem/.dbt', 'static_parser': 'True', 'invocation_command': 'dbt build --full-refresh', 'use_experimental_parser': 'False', 'introspect': 'True', 'indirect_selection': 'eager', 'target_path': 'None', 'partial_parse': 'True', 'no_print': 'None', 'use_colors': 'True', 'quiet': 'False', 'debug': 'False', 'fail_fast': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'send_anonymous_usage_stats': 'True', 'warn_error': 'None', 'log_format': 'default', 'version_check': 'True', 'printer_width': '80', 'log_cache_events': 'False', 'hints_enabled': 'True', 'cache_selected_only': 'False', 'empty': 'False', 'maximum_seed_size_mib': '1', 'write_json': 'True', 'log_path': 'logs'}
+[0m18:40:43.127398 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /home/waseem/Documents/Self-Development/git_repos/portfolio/data-engineering/telecom-data-platform/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m18:40:43.128017 [debug] [MainThread]: Resource report: {"command_name": "build", "command_success": false, "command_wall_clock_time": 0.063841246, "process_in_blocks": "0", "process_kernel_time": 0.085939, "process_mem_max_rss": "109136", "process_out_blocks": "8", "process_user_time": 1.103222}
+[0m18:40:43.128377 [debug] [MainThread]: Command `dbt build` failed at 18:40:43.128299 after 0.06 seconds
+[0m18:40:43.128630 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c9bd30fb860>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c9bcd67e630>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c9bcf1d2780>]}
+[0m18:40:43.128898 [debug] [MainThread]: Flushing usage events
+[0m18:40:43.545295 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m18:41:22.792222 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7b96b7be1dc0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7b96b8746330>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7b96b87a3950>]}
+
+
+============================== 18:41:22.794469 | f798dac1-8f74-412c-8bf1-fdc3c350c32e ==============================
+[0m18:41:22.794469 [info ] [MainThread]: Running with dbt=1.12.7
+[0m18:41:22.794938 [debug] [MainThread]: running dbt with arguments {'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_path': 'logs', 'printer_width': '80', 'quiet': 'False', 'debug': 'False', 'use_colors': 'True', 'partial_parse': 'True', 'indirect_selection': 'eager', 'cache_selected_only': 'False', 'introspect': 'True', 'maximum_seed_size_mib': '1', 'log_cache_events': 'False', 'warn_error': 'None', 'fail_fast': 'False', 'write_json': 'True', 'target_path': 'None', 'invocation_command': 'dbt build --full-refresh --select tag:silver', 'use_experimental_parser': 'False', 'no_print': 'None', 'empty': 'False', 'profiles_dir': '/home/waseem/.dbt', 'send_anonymous_usage_stats': 'True', 'hints_enabled': 'True', 'version_check': 'True', 'log_format': 'default', 'static_parser': 'True'}
+[0m18:41:22.795315 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /home/waseem/Documents/Self-Development/git_repos/portfolio/data-engineering/telecom-data-platform/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m18:41:22.795902 [debug] [MainThread]: Resource report: {"command_name": "build", "command_success": false, "command_wall_clock_time": 0.06523295, "process_in_blocks": "0", "process_kernel_time": 0.081812, "process_mem_max_rss": "109136", "process_out_blocks": "16", "process_user_time": 1.258116}
+[0m18:41:22.796260 [debug] [MainThread]: Command `dbt build` failed at 18:41:22.796189 after 0.07 seconds
+[0m18:41:22.796526 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7b96b88ecbf0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7b96b872b200>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7b96b8746330>]}
+[0m18:41:22.796795 [debug] [MainThread]: Flushing usage events
+[0m18:41:23.757890 [debug] [MainThread]: An error was encountered while trying to flush usage events

@@ -2,6 +2,8 @@
     config(
         materialized='incremental',
         schema='intermediate',
+        incremental_strategy='delete+insert',
+        unique_key='event_id',
         tags=['silver', 'intermediate', 'customer']
     )
 }}
