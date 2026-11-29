@@ -82,6 +82,10 @@ jobs:
         working-directory: data-engineering/telecom-data-platform/dbt/telecom_data_platform
         run: |
           dbt parse --target ci
+      
+      - name: Run dbt full-refresh build
+        working-directory: data-engineering/telecom-data-platform/dbt/telecom_data_platform
+        run: dbt build --target ci --full-refresh
 
       - name: Build and test dbt project
         working-directory: data-engineering/telecom-data-platform/dbt/telecom_data_platform
