@@ -2,6 +2,8 @@
     config(
         materialized='incremental',
         schema='intermediate',
+        incremental_strategy='delete+insert',
+        unique_key='event_id',
         tags=['silver', 'intermediate', 'customer']
     )
 }}
@@ -24,4 +26,7 @@ FROM
     {{ ref('stg_customer') }}
 WHERE
     event_type = 'add_on_purchase'
-    {% if is_incremental() %} AND {{ incremental_date_filter('event_date') }} {% endif %}
+
+    {% if is_incremental() %} 
+        AND {{ incremental_date_filter('event_date') }} 
+    {% endif %}

@@ -5,7 +5,7 @@ sources:
   - name: silver
     description: "Raw telecom events data ingested from Kafka into the silver layer."
     meta:
-      external_location: "/home/waseem/Documents/Self-Development/git_repos/portfolio/data-engineering/telecom-data-platform/data/silver/{name}/*.parquet"
+      external_location: "{{ env_var('SILVER_DATA_PATH') }}/{name}/*.parquet"
     tables:
 
       - name: customer_events
@@ -80,33 +80,137 @@ sources:
 
       - name: billing_events
         description: "Raw billing events data ingested from Kafka into the silver layer."
+
         columns:
           - name: event_id
             description: "Unique identifier for each billing event."
+
           - name: customer_id
-            description: "Unique identifier of the customer."
-          - name: billing_event_type
-            description: "Type of billing event, such as invoice generation, payment received, or payment failed."
+            description: "Unique identifier of the customer associated with the billing event."
+
+          - name: billing_account_id
+            description: "Unique identifier of the billing account associated with the customer."
+
+          - name: event_type
+            description: "Type of billing event, such as invoice generation, payment received, payment failed, direct debit cancellation, refund or late payment."
+
           - name: event_timestamp
             description: "Timestamp indicating when the billing event occurred."
-          - name: amount
-            description: "Amount associated with the billing event."
+
           - name: currency
-            description: "Currency in which the billing event amount is denominated."
+            description: "Currency in which the billing amounts are denominated."
+
+          # Bill fields
+          - name: bill_id
+            description: "Unique identifier of the bill associated with the billing event."
+
+          - name: bill_amount
+            description: "Total amount charged on the generated bill."
+
+          - name: bill_period
+            description: "Billing period covered by the bill, typically represented as a year and month."
+
+          - name: due_date
+            description: "Date by which the bill payment must be received."
+
+          # Payment fields
+          - name: payment_amount
+            description: "Amount successfully received from the customer."
+
+          - name: payment_method
+            description: "Payment method used by the customer, such as direct debit or card."
+
+          # Payment failure fields
+          - name: attempted_amount
+            description: "Amount the customer attempted to pay when a payment failed."
+
+          - name: failure_reason
+            description: "Reason why the attempted payment was unsuccessful."
+
+          # Direct debit fields
+          - name: bank_name
+            description: "Name of the bank associated with the customer's direct debit payment."
+
+          - name: mandate_id
+            description: "Unique identifier of the direct debit mandate authorising payments from the customer's bank account."
+
+          # Direct debit cancellation fields
+          - name: cancellation_reason
+            description: "Reason provided for the cancellation of the customer's direct debit mandate."
+
+          # Refund fields
+          - name: refund_amount
+            description: "Amount refunded to the customer."
+
+          - name: refund_reason
+            description: "Reason for issuing the refund to the customer."
+
+          # Late payment fields
+          - name: days_overdue
+            description: "Number of days the payment is overdue beyond the bill's due date."
+
+          - name: outstanding_balance
+            description: "Remaining unpaid balance owed by the customer."
 
 
       - name: network_events
         description: "Raw network events data ingested from Kafka into the silver layer."
+
         columns:
           - name: event_id
             description: "Unique identifier for each network event."
+
           - name: customer_id
-            description: "Unique identifier of the customer."
-          - name: network_event_type
-            description: "Type of network event, such as signal loss, dropped call, or data outage."
+            description: "Unique identifier of the customer associated with the network event."
+
+          - name: event_type
+            description: "Type of network event, such as call completion, dropped call, data session, SMS, network outage, roaming session or speed test."
+
+          - name: region
+            description: "Geographical region where the network event occurred."
+
+          - name: network_type
+            description: "Type of mobile network used during the event, such as 3G, 4G or 5G."
+
           - name: event_timestamp
             description: "Timestamp indicating when the network event occurred."
-          - name: location
-            description: "Location where the network event occurred."
-          - name: severity
-            description: "Severity level of the network event, such as low, medium, or high."
+
+          # Call fields
+          - name: call_duration_seconds
+            description: "Duration of the completed call in seconds."
+
+          # Dropped call fields
+          - name: signal_strength
+            description: "Signal strength recorded when a dropped call occurred, typically measured in dBm."
+
+          # Data session fields
+          - name: data_used_mb
+            description: "Amount of mobile data consumed during the data session, measured in megabytes."
+
+          - name: session_duration_minutes
+            description: "Duration of the data session in minutes."
+
+          # SMS fields
+          - name: message_count
+            description: "Number of SMS messages associated with the event."
+
+          # Network outage fields
+          - name: affected_customers
+            description: "Number of customers affected by the network outage."
+
+          - name: outage_duration_minutes
+            description: "Duration of the network outage in minutes."
+
+          # Roaming fields
+          - name: country
+            description: "Country in which the customer was roaming when the event occurred."
+
+          # Speed test fields
+          - name: download_speed_mbps
+            description: "Measured download speed during the network speed test, expressed in megabits per second."
+
+          - name: upload_speed_mbps
+            description: "Measured upload speed during the network speed test, expressed in megabits per second."
+
+          - name: latency_ms
+            description: "Network latency measured during the speed test, expressed in milliseconds."
