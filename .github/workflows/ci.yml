@@ -4,10 +4,14 @@ on:
   pull_request:
     branches:
       - main
+    paths:
+      - 'data-engineering/telecom-data-platform/**'
 
   push:
     branches:
       - main
+    paths:
+      - 'data-engineering/telecom-data-platform/**'
 
   workflow_dispatch:
 
